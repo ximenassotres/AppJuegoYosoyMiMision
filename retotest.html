@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reto: Sonrisa divertida</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #fbeffb, #e0f7fa);
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #ff69b4;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .photo-slot {
+      width: 100%;
+      max-width: 160px;
+      height: 160px;
+      background-color: #fff;
+      border: 2px dashed #ffb6c1;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .camera-button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      color: white;
+      border: none;
+      box-shadow: 0 6px 12px rgba(255, 105, 180, 0.3);
+      transition: transform 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .camera-button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    #confirmButton {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>¡Captura tu sonrisa divertida!</h2>
+  <p>Tomate 4 fotos sonriendo. Cada una será parte de tu estilo único.</p>
+
+  <div class="photo-grid">
+    <div class="photo-slot" id="slot1"></div>
+    <div class="photo-slot" id="slot2"></div>
+    <div class="photo-slot" id="slot3"></div>
+    <div class="photo-slot" id="slot4"></div>
+  </div>
+
+  <label class="camera-button" for="cameraInput">Abrir cámara</label>
+  <input type="file" accept="image/*" capture="user" id="cameraInput">
+
+  <button id="confirmButton" class="camera-button" onclick="lanzarSerpentinas()">¡Me encantan mis fotos!</button>
+
+  <!-- Confetti script -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    let currentSlot = 1;
+    let fotosCargadas = 0;
+
+    document.getElementById("cameraInput").addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (file && currentSlot <= 4) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const slot = document.getElementById("slot" + currentSlot);
+          if (!slot.querySelector("img")) {
+            slot.innerHTML = `<img src="${e.target.result}" alt="Foto ${currentSlot}">`;
+            fotosCargadas++;
+          }
+          currentSlot++;
+
+          if (fotosCargadas === 4) {
+            document.getElementById("confirmButton").style.display = "inline-block";
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function lanzarSerpentinas() {
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ff69b4', '#ffd700', '#00cfff', '#ffb6c1']
+      });
+    }
+  </script>
+
+</body>
+</html>

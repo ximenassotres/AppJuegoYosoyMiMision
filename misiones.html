@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camino de misiones</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #fbeffb, #e0f7fa);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    h2 {
+      color: #ff69b4;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    .scroll-path {
+      display: flex;
+      gap: 30px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .mission-stop {
+      flex: 0 0 auto;
+      width: 220px;
+      background-color: #ffffffdd;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 16px rgba(255, 105, 180, 0.2);
+      scroll-snap-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .mission-stop:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(255, 105, 180, 0.3);
+    }
+
+    .mission-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .mission-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ff69b4;
+      margin-bottom: 10px;
+    }
+
+    .mission-description {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .start-button {
+      padding: 8px 20px;
+      font-size: 0.95rem;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      color: white;
+      border: none;
+      box-shadow: 0 6px 12px rgba(255, 105, 180, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .start-button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+    }
+
+    /* Estilo para ocultar scrollbar en algunos navegadores */
+    .scroll-path::-webkit-scrollbar {
+      display: none;
+    }
+    .scroll-path {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>¡Recorre el camino y elige tu misión!</h2>
+
+  <div class="scroll-path">
+
+    <div class="mission-stop">
+      <div class="mission-icon">🌟</div>
+      <div class="mission-title">Estrella</div>
+      <div class="mission-description">Brilla con tu talento único.</div>
+      <button class="start-button" onclick="iniciarMision('estrella')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">💪</div>
+      <div class="mission-title">Valiente</div>
+      <div class="mission-description">Supera tus miedos con fuerza interior.</div>
+      <button class="start-button" onclick="iniciarMision('valiente')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">💖</div>
+      <div class="mission-title">Corazón</div>
+      <div class="mission-description">Ayuda a otros con tu magia.</div>
+      <button class="start-button" onclick="iniciarMision('corazon')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">🎨</div>
+      <div class="mission-title">Creativa</div>
+      <div class="mission-description">Crea tu universo con arte.</div>
+      <button class="start-button" onclick="iniciarMision('creativa')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">👑</div>
+      <div class="mission-title">Líder</div>
+      <div class="mission-description">Guía con tu ejemplo brillante.</div>
+      <button class="start-button" onclick="iniciarMision('lider')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">🧠</div>
+      <div class="mission-title">Sabia</div>
+      <div class="mission-description">Descubre tu inteligencia emocional.</div>
+      <button class="start-button" onclick="iniciarMision('sabia')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">🧚</div>
+      <div class="mission-title">Exploradora</div>
+      <div class="mission-description">Conoce ideas y lugares nuevos.</div>
+      <button class="start-button" onclick="iniciarMision('exploradora')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">🔥</div>
+      <div class="mission-title">Fuerte</div>
+      <div class="mission-description">Convierte tus emociones en poder.</div>
+      <button class="start-button" onclick="iniciarMision('fuerte')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">🕊️</div>
+      <div class="mission-title">Pacífica</div>
+      <div class="mission-description">Resuelve conflictos con empatía.</div>
+      <button class="start-button" onclick="iniciarMision('pacifica')">Comenzar</button>
+    </div>
+
+    <div class="mission-stop">
+      <div class="mission-icon">🌈</div>
+      <div class="mission-title">Arcoíris</div>
+      <div class="mission-description">Celebra tu diversidad y la de otros.</div>
+      <button class="start-button" onclick="iniciarMision('arcoiris')">Comenzar</button>
+    </div>
+
+  </div>
+<script>
+  function iniciarMision(mision) {
+    window.location.href = "retotest.html";
+  }
+</script>
+
+
+
+</body>
+</html>
